@@ -12,10 +12,9 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 
 public class BedrockVersionsUtil {
-    private static final SortedSet<BedrockCodec> SUPPORTED_BEDROCK_CODECS;
+    private static final SortedSet<BedrockCodec> SUPPORTED_BEDROCK_CODECS = new TreeSet<>(Comparator.comparingInt(BedrockCodec::getProtocolVersion));
 
     static {
-        SUPPORTED_BEDROCK_CODECS = new TreeSet<>(Comparator.comparingInt(BedrockCodec::getProtocolVersion));
         register(Bedrock_v2168_hotfix4.CODEC);
         register(Bedrock_v2169.CODEC);
         register(Bedrock_v2193.CODEC);

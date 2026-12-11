@@ -11,10 +11,4 @@ public class NetherNetPeer extends BedrockPeer {
     public NetherNetPeer(Channel channel, BedrockSessionFactory sessionFactory) {
         super(channel, sessionFactory);
     }
-
-    @Override
-    public void sendPacket(int senderClientId, int targetClientId, BedrockPacket packet) {
-        super.sendPacket(senderClientId, targetClientId, packet);
-        System.out.println("Packet sent: " + packet.getPacketType().getName());
-    }
 }

@@ -58,6 +58,7 @@ dependencies {
     implementation("org.cloudburstmc.netty:netty-transport-nethernet:2.0.0.CR6-SNAPSHOT") {
         exclude("io.netty", "*")
     }
+    implementation("org.cloudburstmc.math:immutable:2.0")
     implementation("com.google.guava:guava:33.8.0-jre")
 }
 

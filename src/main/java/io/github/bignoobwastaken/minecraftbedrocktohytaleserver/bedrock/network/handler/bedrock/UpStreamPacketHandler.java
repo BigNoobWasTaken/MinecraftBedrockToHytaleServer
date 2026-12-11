@@ -24,7 +24,7 @@ public class UpStreamPacketHandler extends LoggingPacketHandler {
     @Override
     protected PacketSignal defaultHandler(BedrockPacket packet) {
         BedrockServerPacketHandlerRegistry.INSTANCE.handlePacket(packet, this.getConnection());
-        return super.defaultHandler(packet);
+        return PacketSignal.HANDLED;
     }
 
     /**

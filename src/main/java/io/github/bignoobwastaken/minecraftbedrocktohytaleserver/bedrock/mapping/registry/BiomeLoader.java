@@ -18,7 +18,7 @@ import java.lang.reflect.Type;
 import java.util.Map;
 
 public class BiomeLoader implements Loader<String, BiomeDefinitions> {
-    public static final BiomeDefinitions BIOME_DEFINITIONS = new BiomeLoader().load("/CloudburstMcData/stripped_biome_definitions.json");
+    public static final BiomeDefinitions BIOME_DEFINITIONS = new BiomeLoader().load("/CloudburstMCData/stripped_biome_definitions.json");
 
     private final Gson GSON = new GsonBuilder()
             .registerTypeAdapter(Color.class, new ColorTypeAdapter())
@@ -29,7 +29,7 @@ public class BiomeLoader implements Loader<String, BiomeDefinitions> {
         Type type = new TypeToken<Map<String, BiomeDefinitionData>>() {}.getType();
         Map<String, BiomeDefinitionData> biomes;
         try (
-                InputStream inputStream = BiomeLoader.class.getResourceAsStream(name);
+                InputStream inputStream = getClass().getResourceAsStream(name);
                 InputStreamReader reader = new InputStreamReader(inputStream)
         ) {
             biomes = GSON.fromJson(reader, type);
