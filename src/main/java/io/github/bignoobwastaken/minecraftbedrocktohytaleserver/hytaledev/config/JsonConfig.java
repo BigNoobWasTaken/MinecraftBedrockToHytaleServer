@@ -1,0 +1,73 @@
+package io.github.bignoobwastaken.minecraftbedrocktohytaleserver.hytaledev.config;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import lombok.Getter;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+public class JsonConfig {
+    @Getter
+    private final String path;
+    //private final File configFile;
+    private JsonObject config;
+
+    public JsonConfig(String path) {
+        if (!path.endsWith(".json")) path = path + ".json";
+        this.path = path;
+        //this.configFile = new File(ModdingConstant.PATH + "/mappings", path);
+        load();
+    }
+
+    public JsonObject get() {
+        return config;
+    }
+
+    public void load() {
+//        if (!configFile.exists()) {
+//            saveDefaults();
+//            return;
+//        }
+
+        try (
+                InputStream inputStream = getClass().getResourceAsStream(path);
+                InputStreamReader reader = new InputStreamReader(inputStream, StandardCharsets.UTF_8);
+        ) {
+            config = new Gson().fromJson(reader, JsonObject.class);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+//    private void saveDefaults() {
+//        configFile.getParentFile().mkdirs();
+//
+//        try (InputStream in = getClass().getResourceAsStream("/mappings/" + path)) {
+//            if (in == null) {
+//                config = new JsonObject();
+//                save();
+//                return;
+//            }
+//            Files.copy(in, configFile.toPath());
+//        } catch (IOException e) {
+//            throw new RuntimeException("Failed to extract default config: " + path, e);
+//        }
+//
+//        try (FileReader reader = new FileReader(configFile)) {
+//            config = new Gson().fromJson(reader, JsonObject.class);
+//        } catch (IOException e) {
+//            throw new RuntimeException("Failed to load default config: " + path, e);
+//        }
+//    }
+//
+//    public void save() {
+//        try (FileWriter writer = new FileWriter(configFile)) {
+//            new GsonBuilder().setPrettyPrinting().create().toJson(config, writer);
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//    }
+}

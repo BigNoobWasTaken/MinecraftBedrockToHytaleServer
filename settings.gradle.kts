@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.maven
+
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -13,4 +15,4 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-rootProject.name = "Replace Me"
+rootProject.name = "Minecraft Bedrock to Hytale server"

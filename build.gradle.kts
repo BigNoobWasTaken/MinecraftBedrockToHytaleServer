@@ -1,8 +1,9 @@
 plugins {
 // Uncomment if you are using IntelliJ.
-//  idea
+    idea
     java
     id("com.azuredoom.hytale-tools") version "1.+"
+    id("io.freefair.lombok") version "9.+"
 }
 
 
@@ -34,22 +35,47 @@ hytaleTools {
     patchline = property("patchline").toString()
     injectServerJavadocsIntoSources = property("injectServerJavadocsIntoSources").toString().toBoolean()
     generateAssetsBinary = property("generateAssetsBinary").toString().toBoolean()
-    // hytaleHomeOverride = property("hytaleHomeOverride").toString()
+    //hytaleHomeOverride = property("hytaleHomeOverride").toString()
 }
 
 repositories {
     mavenCentral()
+    maven {
+        name = "open collab Repository Maven Releases"
+        url = uri("https://repo.opencollab.dev/maven-releases")
+    }
+    maven {
+        name = "open collab Repository Maven Snapshots"
+        url = uri("https://repo.opencollab.dev/maven-snapshots")
+    }
+}
+
+dependencies {
+    runtimeOnly("dev.opencollab:libdatachannel-java:0.24.+:windows-x86_64")
+    implementation("org.cloudburstmc.protocol:bedrock-connection:3.0.0.Beta15-SNAPSHOT") {
+        exclude("io.netty", "*")
+    }
+    implementation("org.cloudburstmc.netty:netty-transport-nethernet:2.0.0.CR6-SNAPSHOT") {
+        exclude("io.netty", "*")
+    }
+    implementation("com.google.guava:guava:33.8.0-jre")
 }
 
 tasks.named<Jar>("jar") {
     archiveBaseName.set(project.property("mod_name").toString())
     archiveVersion.set(project.property("version").toString())
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) }) {
+        exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+    }
 }
 
 // Uncomment if you are using IntelliJ.
-// idea {
-//     module {
-//         isDownloadSources = true
-//         isDownloadJavadoc = true
-//     }
-// }
+ idea {
+     module {
+         isDownloadSources = true
+         isDownloadJavadoc = true
+     }
+ }

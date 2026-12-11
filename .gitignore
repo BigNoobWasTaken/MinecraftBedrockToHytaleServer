@@ -9,4 +9,5 @@ run/
 .classpath
 .project
 .settings/
+src/main/resources/pem/
 .vscode
